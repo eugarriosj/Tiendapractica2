@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Consulta de Productos</title>
+</head>
+
+<body>
+
+<h2>Buscar Productos</h2>
+
+<form method="get">
+
+    <label>Precio mínimo:</label>
+    <input type="number" step="0.01" name="precioMin" required>
+    <br><br>
+
+    <label>Precio máximo:</label>
+    <input type="number" step="0.01" name="precioMax" required>
+    <br><br>
+
+    <label>Existencias mínimas:</label>
+    <input type="number" name="existenciasMin" required>
+    <br><br>
+
+    <label>Texto categoría:</label>
+    <input type="text" name="descripcionCategoria" required>
+    <br><br>
+
+    <!-- BOTONES PARA LAS 3 CONSULTAS -->
+
+    <button formaction="/buscarProductosDerivada">
+        Buscar (Derivada)
+    </button>
+
+    <button formaction="/buscarProductosJPQL">
+        Buscar (JPQL)
+    </button>
+
+    <button formaction="/buscarProductosSQL">
+        Buscar (SQL)
+    </button>
+
+</form>
+
+<hr>
+
+<h2>Lista de Productos</h2>
+
+<table border="1">
+
+    <tr>
+        <th>ID</th>
+        <th>Descripción</th>
+        <th>Precio</th>
+        <th>Existencias</th>
+    </tr>
+
+    <tr th:each="p : ${productos}">
+        <td th:text="${p.idProducto}"></td>
+        <td th:text="${p.descripcion}"></td>
+        <td th:text="${p.precio}"></td>
+        <td th:text="${p.existencias}"></td>
+    </tr>
+
+</table>
+
+</body>
+</html>

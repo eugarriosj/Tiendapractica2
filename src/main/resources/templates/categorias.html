@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Consulta de Categorías</title>
+</head>
+
+<body>
+
+<h2>Buscar Categorías</h2>
+
+<form method="get">
+
+    <label>Cantidad mínima de productos:</label>
+    <input type="number" name="cantidadMinProductos" required>
+    <br><br>
+
+    <label>Texto en descripción:</label>
+    <input type="text" name="textoDescripcion" required>
+    <br><br>
+
+    <!-- BOTONES PARA LAS 3 CONSULTAS -->
+
+    <button formaction="/buscarCategoriasDerivada">
+        Buscar (Derivada)
+    </button>
+
+    <button formaction="/buscarCategoriasJPQL">
+        Buscar (JPQL)
+    </button>
+
+    <button formaction="/buscarCategoriasSQL">
+        Buscar (SQL)
+    </button>
+
+</form>
+
+<hr>
+
+<h2>Lista de Categorías</h2>
+
+<table border="1">
+
+    <tr>
+        <th>ID</th>
+        <th>Descripción</th>
+    </tr>
+
+    <tr th:each="c : ${categorias}">
+        <td th:text="${c.idCategoria}"></td>
+        <td th:text="${c.descripcion}"></td>
+    </tr>
+
+</table>
+
+</body>
+</html>
